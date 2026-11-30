@@ -1,0 +1,35 @@
+{
+  "estado": "passed",
+  "pruebas": [
+    {
+      "prueba": "avisa de un SKU duplicado antes de enviar el formulario",
+      "estado": "passed",
+      "duracionMs": 336
+    },
+    {
+      "prueba": "inicio de sesión válido",
+      "estado": "passed",
+      "duracionMs": 1496
+    },
+    {
+      "prueba": "contraseña incorrecta rechazada",
+      "estado": "passed",
+      "duracionMs": 302
+    },
+    {
+      "prueba": "agregar producto ficticio",
+      "estado": "passed",
+      "duracionMs": 651
+    },
+    {
+      "prueba": "detectar existencias bajas",
+      "estado": "passed",
+      "duracionMs": 567
+    },
+    {
+      "prueba": "editar producto y rechazar un nombre vacío",
+      "estado": "passed",
+      "duracionMs": 1375
+    }
+  ]
+}

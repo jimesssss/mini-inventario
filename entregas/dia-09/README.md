@@ -4,6 +4,8 @@
 
 Empaquetar `mini-inventario` en una imagen de producción y comprobar el ciclo de despliegue en Render: funcionamiento, fallo de compilación deliberado, diagnóstico y recuperación. El servicio objetivo es el de [`jimesssss/mini-inventario`](https://github.com/jimesssss/mini-inventario), no el ERP que está abierto en el workspace principal.
 
+Paquete de evidencias: [entrega-dia-09.zip](./entrega-dia-09.zip).
+
 ## Servicio y configuración observada
 
 - Servicio: `mini-inventario` (`srv-dc45ucflk1mc739nlua0`), conectado a la rama `main` del repositorio correcto.
@@ -38,7 +40,7 @@ Empaquetar `mini-inventario` en una imagen de producción y comprobar el ciclo d
 
 ## Exclusión de secretos y archivos locales
 
-El archivo `.dockerignore` excluye `.env`, `.env.*`, `node_modules`, `.git`, `tests`, `entregas` y artefactos locales. Así, los archivos de entorno no forman parte del contexto enviado al constructor. El `Dockerfile` copia explícitamente solo manifiestos, `src/` y `public/`; no copia `.env`. No se incluyeron valores secretos en el repositorio ni en esta bitácora.
+La configuración de Docker excluye los archivos de entorno de la raíz y de subdirectorios, las dependencias, las entregas y los respaldos y datos locales. El Dockerfile copia los manifiestos, el servidor y los recursos públicos. El módulo legado de SQLite también queda fuera del contexto. [Exclusiones del contexto](../../.dockerignore) · [Dockerfile](../../Dockerfile)
 
 ## Prueba local con Docker
 
@@ -90,7 +92,7 @@ Dockerfile:7
 7 | >>> RUN npm run no-existe
 ```
 
-La causa es que `package.json` no define un script llamado `no-existe`; `npm run` sale con código 1 y BuildKit aborta la construcción. El despliegue controlado terminó en `build_failed` tras 24.7 segundos. La instrucción se retiró en `d19255a`. Después se desplegó la revisión corregida actual (`5d0e866`) y Render la marcó `live`. Se verificó `GET https://mini-inventario-hbr5.onrender.com/api/salud`: HTTP 200, `{"estado":"ok"}`. La configuración quedó con auto-deploy `On Commit` (`autoDeploy=yes`).
+La causa es que `package.json` no define un script llamado `no-existe`; `npm run` sale con código 1 y BuildKit aborta la construcción. El despliegue controlado terminó en `build_failed` tras 24.7 segundos. La instrucción se retiró en `d19255a`. Después se desplegó la revisión corregida de esa comprobación (`5d0e866`) y Render la marcó `live`. Se verificó `GET https://mini-inventario-hbr5.onrender.com/api/salud`: HTTP 200, `{"estado":"ok"}`. La configuración quedó con auto-deploy `On Commit` (`autoDeploy=yes`).
 
 ## Capturas de evidencia
 
@@ -124,7 +126,13 @@ Las capturas se tomaron del dashboard autenticado de Render y de la respuesta p�
 | 27 nov 2026 | Verificación de acceso protegido | Las peticiones sin sesión a REST `productos` y `/api/productos` respondieron 401; no se consultaron ni alteraron filas de usuario. Para probar CRUD se requiere una sesión válida. |
 | 27 nov 2026 | Verificación GitHub y pruebas | El PR #23 está fusionado en `main`; su comprobación Playwright terminó `success`. La suite local volvió a pasar: 9/9. |
 
+## Verificación de cierre
+
+Una comprobación posterior por GET público a /api/salud devolvió HTTP 200 y {"estado":"ok"}. Esta prueba comprueba la disponibilidad de Express. La sesión autenticada y el rechazo del SKU duplicado se verificaron en el Día 10 mediante el run 45953128990 de GitHub Actions. Las capturas de construcción y diagnóstico de esta entrega corresponden a los despliegues históricos. [Salud pública](https://mini-inventario-hbr5.onrender.com/api/salud) · [Evidencia autenticada del Día 10](../dia-10/README.md#evidencia)
+
 ### Prompts y decisiones
+
+Los dos prompts descritos a continuación son resúmenes de la bitácora contemporánea. La transcripción literal de esas solicitudes sigue sin localizarse. Los comandos y mensajes de error citados corresponden a las comprobaciones registradas.
 
 - **Prompt clave:** completar el Día 9 con Docker, servicio Render, despliegue fallido controlado, diagnóstico por logs y reparación.
 - **Decisión/error de la IA:** la primera consulta de servicios omitió `workspaceId` y MCP la rechazó; se pidió confirmación del workspace antes de reintentar. Además, el primer `docker build` se lanzó desde la raíz del workspace padre y falló porque allí no hay `Dockerfile`; se detectó por `open Dockerfile: no such file or directory` y se corrigió usando `mini-inventario-target` como contexto.
@@ -133,3 +141,17 @@ Las capturas se tomaron del dashboard autenticado de Render y de la respuesta p�
 - **Decisión/error adicional de la IA:** inicialmente se atribuyó el HTTP 503 a una variable ausente. La respuesta 503 se volvió a probar después del redeploy; la inspección de Render mostró que `SUPABASE_URL` era una URL del dashboard y que la clave estaba bajo `SUPABASE_KEY`. Se corrigieron ambos nombres/valores y se volvió a desplegar.
 - **Comando rechazado:** la escritura vía API de Render no se forzó tras recibir HTTP 403; se evitó usar una operación de reemplazo total de variables que pudiera borrar configuración existente. La modificación se hizo de forma acotada en el dashboard.
 - **Verificación del resultado:** el dashboard confirma el despliegue `dep-dc4dp3bl550s739010i0` en `live`; Render `/api/salud` y `/api/configuracion` respondieron HTTP 200. La API de Auth de Supabase respondió HTTP 200 al usar la clave publishable recibida en memoria desde la configuración de Render; la clave no se imprimió ni se versionó. Las solicitudes sin sesión a productos reciben HTTP 401, como exige la autenticación; no se creó usuario ni se modificaron filas, por lo que un CRUD con sesión real queda fuera de esta evidencia. El PR #23 y su check Playwright están completados y las 9 pruebas locales pasan.
+
+## Cruce con la guía y rúbrica original
+
+Guía consultada: `actividad-dia-09.pdf` (Descargas). La guía nombra `SUPABASE_KEY`; la aplicación y el flujo de CI usan `SUPABASE_PUBLISHABLE_KEY` (Actions mapea el secreto `SUPABASE_KEY` a ese nombre). No se incluyen valores de secretos en la bitácora.
+
+| Criterio | Puntos | Estado y evidencia |
+| --- | ---: | --- |
+| Contenedor Docker funcional en local | 20 | Acreditado por la construcción y respuesta HTTP 200 del contenedor local documentadas arriba; no se repitió. |
+| Publicación en Render y acceso autenticado | 25 | URL y servicio `live` documentados. El inicio de sesión y flujo autenticado de Render se comprobaron después en el run de producción del Día 10; se enlaza esa evidencia sin repetirla. |
+| Exclusión y protección de credenciales | 10 | El `.dockerignore` de etapa-02 excluye `.env` y variantes en subdirectorios, además de artefactos locales. El Dockerfile copia solo manifiestos, `src/` y `public/`; los secretos permanecen en la configuración privada de Render. |
+| Diagnóstico del despliegue fallido | 25 | Acreditado con el fallo controlado real, logs de Render, causa exacta en `Dockerfile:7`, reparación y recuperación a `live`. No se repetirá el fallo ni el despliegue. |
+| Bitácora | 20 | Incluye prompts resumidos, errores detectados, comandos aprobados/rechazados y comprobaciones. La ausencia de transcripción literal se declara. |
+
+La etiqueta `Pendiente` en la sección histórica describe el estado previo al despliegue controlado; quedó resuelto el 27 de noviembre, como muestran los logs y la captura de recuperación. El `.dockerignore` actualizado de etapa-02 se integrará de forma aditiva en la carpeta habitual, sin tocar Render.

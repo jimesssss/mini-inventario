@@ -12,7 +12,7 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 
 app.get('/js/supabase.js', (_req, res) => {
   const paquete = path.dirname(require.resolve('@supabase/supabase-js'));
-  res.sendFile(path.join(paquete, 'umd', 'supabase.js'));
+  res.sendFile(path.join(paquete, 'umd', 'supabase.js'), { dotfiles: 'allow' });
 });
 
 app.get('/api/salud', (_req, res) => {

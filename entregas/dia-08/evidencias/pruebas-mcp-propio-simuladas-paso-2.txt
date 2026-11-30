@@ -1,0 +1,31 @@
+Paso 2 del Dia 8 | cliente MCP en memoria; conexion y datos PostgreSQL simulados.
+.venv/Scripts/python.exe --version
+Python 3.12.14
+.venv/Scripts/python.exe -m pip check
+No broken requirements found.
+.venv/Scripts/python.exe -m unittest discover -s mcp-inventario -v
+test_ambas_consultas_piden_limite_50_y_orden_total (test_server.TestMCP.test_ambas_consultas_piden_limite_50_y_orden_total) ... ok
+test_busqueda_adversarial_como_dato (test_server.TestMCP.test_busqueda_adversarial_como_dato) ... ok
+test_busqueda_caracteres_especiales_literales (test_server.TestMCP.test_busqueda_caracteres_especiales_literales) ... ok
+test_busqueda_existente (test_server.TestMCP.test_busqueda_existente) ... ok
+test_busqueda_inexistente (test_server.TestMCP.test_busqueda_inexistente) ... ok
+test_catalogo_solo_dos_herramientas_y_sin_argumento_sql (test_server.TestMCP.test_catalogo_solo_dos_herramientas_y_sin_argumento_sql) ... ok
+test_rechaza_configuracion_insegura_antes_de_conectar (test_server.TestMCP.test_rechaza_configuracion_insegura_antes_de_conectar) ... [11/26/26 17:38:41] Error calling tool 'stock_bajo'
+                    Error calling tool 'stock_bajo'
+                    Error calling tool 'stock_bajo'
+                    Error calling tool 'stock_bajo'
+                    Error calling tool 'stock_bajo'
+ok
+test_rechaza_identidades_y_roles_privilegiados_antes_del_select (test_server.TestMCP.test_rechaza_identidades_y_roles_privilegiados_antes_del_select) ...                     Error calling tool 'stock_bajo'
+[11/26/26 17:38:42] Error calling tool 'stock_bajo'
+                    Error calling tool 'stock_bajo'
+                    Error calling tool 'stock_bajo'
+                    Error calling tool 'stock_bajo'
+ok
+test_stock_inferior_igual_y_superior (test_server.TestMCP.test_stock_inferior_igual_y_superior) ... ok
+test_tls_y_error_de_conexion_sin_exponer_el_dsn (test_server.TestMCP.test_tls_y_error_de_conexion_sin_exponer_el_dsn) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.777s
+
+OK

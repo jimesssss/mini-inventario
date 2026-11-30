@@ -1,11 +1,16 @@
 .env
 .env.*
+**/.env
+**/.env.*
 node_modules
 .git
 .github
 tests
 test
 entregas
+.evidencias-locales
+data
+src/db/database.js
 docs
 mcp-inventario
 .agents
