@@ -8,7 +8,7 @@ La [migración de creación](../../../supabase/migrations/20261119000000_crear_p
 
 ## MCP oficial de Supabase
 
-El [registro de la conexión oficial](mcp-oficial-supabase-lectura-paso-4.md) conserva la configuración y la secuencia de autorización OAuth. Tras reanudar la sesión se hicieron tres llamadas reales. La [consulta histórica](mcp-oficial-supabase-lectura-paso-4.md#validación-en-vivo-tras-reiniciar-codex) confirmó `transaction_read_only = on`, un producto total y cero productos con cantidad inferior a su mínimo. La comprobación histórica del rechazo de escritura no se ejecutó.
+El [registro de la conexión oficial](mcp-oficial-supabase-lectura-paso-4.md) conserva la configuración y la secuencia de autorización OAuth. La evidencia posterior en [estado del MCP oficial](estado-mcp-lectura-20261129.md#validación-en-vivo-en-copilot) confirma `transaction_read_only = on` y el rechazo controlado de escritura. Tras las altas web recientes, la consulta de conteo no devolvió resultados debido a un error de transporte; el resultado anterior no se presenta como estado actual.
 
 ## MCP propio y pruebas
 
@@ -33,3 +33,6 @@ Las cuatro capturas son de páginas reales de GitHub. Documentan la versión pub
 2. [Salida de las nueve pruebas del proyecto](capturas/02-resultados-npm-test.png)
 3. [Prueba simulada del servidor y texto adversarial](capturas/03-prueba-mcp-simulada.png)
 4. [Ejecución exitosa de Playwright en GitHub Actions](capturas/04-ci-playwright-exitoso.png)
+5. [Productos académicos y fila adversarial registrados desde la aplicación](capturas/05-productos-academicos-y-prueba-adversarial.png). La prueba real comprobó cuatro filas y dos productos bajo mínimo en la cuenta de prueba; no acredita el reporte de un agente.
+
+La [bitácora de ejecución UI del 30 de noviembre](ejecucion-ui-2026-11-30.md) registra el resultado real, el error de selector corregido y el fallo de transporte de la consulta posterior.

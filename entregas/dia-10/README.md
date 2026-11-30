@@ -1,5 +1,7 @@
 # Día 10 · Incidente de SKU duplicado
 
+Paquete de evidencias: [entrega-dia-10.zip](./entrega-dia-10.zip).
+
 ## Enlaces y estado
 
 - Issue: [#24 — Validar SKU duplicado antes de enviar el formulario](https://github.com/jimesssss/mini-inventario/issues/24)
