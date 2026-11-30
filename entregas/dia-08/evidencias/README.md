@@ -12,6 +12,7 @@ El [registro de la conexión oficial](mcp-oficial-supabase-lectura-paso-4.md) co
 
 ## MCP propio y pruebas
 
+- [Continuación en Codex](verificacion-codex-2026-11-30.md). Registra la consulta real con el MCP oficial, el reporte de existencias y el catálogo del servidor propio obtenido por stdio.
 - [Auditoría del servidor](auditoria-correcciones-mcp.md). Describe la omisión del límite de 50 resultados, el ajuste del umbral y las verificaciones del rol y RLS.
 - [Registro de diez pruebas simuladas](pruebas-mcp-propio-simuladas-paso-2.txt). La versión integrada usa `buscar_producto(nombre)`, `stock_bajo()` con `cantidad < minimo` y hasta 50 filas por herramienta. Las pruebas usaron conexiones simuladas.
 - [Versión y prueba de humo del PR #18](prueba-mcp-simulada.txt). Registro de la primera versión, anterior al límite de 50 y al ajuste del criterio de stock. La prueba usó `unittest.mock` y se conservó para rastrear el cambio de comportamiento.
@@ -36,3 +37,5 @@ Las cuatro capturas son de páginas reales de GitHub. Documentan la versión pub
 5. [Productos académicos y fila adversarial registrados desde la aplicación](capturas/05-productos-academicos-y-prueba-adversarial.png). La prueba real comprobó cuatro filas y dos productos bajo mínimo en la cuenta de prueba; no acredita el reporte de un agente.
 
 La [bitácora de ejecución UI del 30 de noviembre](ejecucion-ui-2026-11-30.md) registra el resultado real, el error de selector corregido y el fallo de transporte de la consulta posterior.
+
+La [verificación del rol lector y los conteos](rol-lector-y-conteos-2026-11-30.md) registra la ejecución en SQL Editor, sus permisos efectivos, las políticas preservadas, los conteos actuales y el bloqueo para probar la sesión del rol.

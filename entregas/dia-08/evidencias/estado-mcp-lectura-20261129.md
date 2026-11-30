@@ -61,3 +61,15 @@ La persona usuaria autorizó el rechazo controlado, la creación de los producto
 - Una consulta posterior con `execute_sql` para contrastar inventario y rol falló con un error de transporte del MCP antes de devolver resultados. No se reintentó ni se usó otra conexión para escritura. Por tanto, no se afirma un conteo PostgreSQL posterior a las altas ni un estado actual del rol.
 - No se volvió a ejecutar la prueba controlada de rechazo de escritura. Su resultado anterior con SQLSTATE `25006` y la transacción `transaction_read_only = on` se conservan como evidencia histórica.
 - El SQL Editor no confirmó la ejecución del bloque preparado; requiere que la persona propietaria lo ejecute en el navegador normal. El servidor `inventario` tampoco se cargó: faltan la contraseña definida localmente por la persona propietaria, `mcp-inventario/.env` y la carga del registro `.mcp.json`.
+
+## Verificación posterior en SQL Editor · 30 de noviembre de 2026
+
+La persona usuaria pidió que el proceso continuara sin introducir credenciales en el chat. En el Dashboard del proyecto `hxsseqjndqjfueapmeif`, el SQL Editor ejecutó el bloque autorizado para crear el rol y conceder `CONNECT`, `USAGE` y SELECT sobre `public.productos`, más la política SELECT de la guía.
+
+La inspección de `pg_roles` confirmó LOGIN, sin SUPERUSER, CREATEDB, CREATEROLE, REPLICATION, BYPASSRLS ni membresías; `NOINHERIT` está activo. Se verificaron `CONNECT`, `USAGE` y SELECT sobre `productos`; INSERT, UPDATE, DELETE y TRUNCATE no están concedidos, ni CREATE sobre la base o el esquema. RLS de `public.productos` está habilitado. La política nueva `inventario_lector_select_products` es SELECT para `{inventario_lector}` con `USING (true)`. La consulta encontró seis políticas: las cinco anteriores siguen intactas.
+
+La comprobación de privilegios también devolvió TEMPORARY efectivo en la base `postgres`. No se concedió explícitamente al rol en el bloque; no se revocó de `PUBLIC` porque eso modificaría los permisos efectivos de otros roles. Por ello, el criterio de “solo lectura” es parcial: no hay escritura sobre la tabla de inventario, pero permanece la capacidad heredada de crear objetos temporales.
+
+Una consulta agregada de solo lectura en SQL Editor confirmó **5 productos**, **2 con cantidad inferior al mínimo** y **4 filas con SKU académico/adversarial**. Estos conteos proceden del SQL Editor, no del MCP oficial ni de la sesión del rol lector.
+
+El intento de probar la política bajo el rol, dentro de una transacción `READ ONLY`, falló con SQLSTATE `42501`: `permission denied to set role "inventario_lector"`. No cambió los datos ni las políticas. La consulta MCP oficial posterior a las altas había fallado por transporte y no se repitió. La conexión real propia y el alcance efectivo de RLS quedan pendientes de la contraseña que debe establecerse localmente y de `mcp-inventario/.env`.
