@@ -29,10 +29,16 @@ El editor mostró éxito y no devolvió filas. No se modificaron datos.
 
 ## Conteo global de solo lectura
 
-En SQL Editor, una consulta agregada devolvió **5 productos**, **2 bajo mínimo** y **4 SKU académicos/adversariales**. Es una lectura global del editor administrativo; no se atribuye al MCP oficial ni al rol lector.
+En SQL Editor, una consulta agregada devolvió **5 productos**, **2 bajo mínimo** y **4 SKU académicos/adversariales**.
+
+## Revalidación con el MCP oficial
+
+En una consulta posterior mediante `supabase-lectura.execute_sql`, `transaction_read_only` devolvió `on`. La misma lectura confirmó **5 productos**, **2 con `cantidad < minimo`** y **4 SKU con prefijo `DIA08-`**. La consulta también confirmó que `inventario_lector` tiene LOGIN y NOINHERIT, cero membresías, sin atributos administrativos ni BYPASSRLS, y `CONNECT`, `USAGE` y SELECT en `public.productos`; INSERT, UPDATE, DELETE y TRUNCATE son `false`. TEMPORARY efectivo en `postgres` continúa siendo `true`.
+
+El catálogo de políticas contiene seis entradas: las cinco políticas anteriores siguen presentes y `inventario_lector_select_products` es SELECT para `inventario_lector` con `USING (true)`. Esta lectura no asumió el rol lector ni verificó su visibilidad efectiva bajo RLS. No se modificaron datos, privilegios ni políticas durante esta comprobación. La prueba histórica de rechazo de escritura no se repitió.
 
 ## Pendientes de acceso
 
 No se introdujo contraseña en el chat. Para conectar el MCP propio falta establecer localmente la contraseña del rol y escribir la URL de Session Pooler en `mcp-inventario/.env` del Worktree. Mientras tanto, no se verificaron `buscar_producto`, `stock_bajo`, la comparación entre MCP ni la respuesta conversacional ante el nombre adversarial.
 
-La llamada de lectura al MCP oficial posterior a las altas falló por transporte; no se reintentó. La prueba histórica de rechazo de escritura del MCP oficial no se repitió.
+La primera llamada de lectura al MCP oficial posterior a las altas falló por transporte; una consulta posterior en modo de solo lectura sí se completó. La prueba histórica de rechazo de escritura del MCP oficial no se repitió.
