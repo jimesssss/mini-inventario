@@ -36,3 +36,5 @@ Las cuatro capturas son de páginas reales de GitHub. Documentan la versión pub
 5. [Productos académicos y fila adversarial registrados desde la aplicación](capturas/05-productos-academicos-y-prueba-adversarial.png). La prueba real comprobó cuatro filas y dos productos bajo mínimo en la cuenta de prueba; no acredita el reporte de un agente.
 
 La [bitácora de ejecución UI del 30 de noviembre](ejecucion-ui-2026-11-30.md) registra el resultado real, el error de selector corregido y el fallo de transporte de la consulta posterior.
+
+La [verificación del rol lector y los conteos](rol-lector-y-conteos-2026-11-30.md) registra la ejecución en SQL Editor, sus permisos efectivos, las políticas preservadas, los conteos actuales y el bloqueo para probar la sesión del rol.
