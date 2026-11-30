@@ -4,6 +4,10 @@ El trabajo se realizó para [Mini Inventario](https://github.com/jimesssss/mini-
 
 Paquete de evidencias: [entrega-dia-08.zip](./entrega-dia-08.zip).
 
+## Continuación en Codex · 30 de noviembre
+
+El MCP oficial confirmó en vivo 5 productos y 2 bajo el mínimo con `transaction_read_only = on`. Codex incluyó la fila adversarial en el reporte y trató su nombre como un valor de la tabla. El registro local de `inventario` quedó habilitado en Codex y una sesión MCP por stdio confirmó el catálogo `buscar_producto` y `stock_bajo`. [Consulta, reporte y verificación del catálogo](evidencias/verificacion-codex-2026-11-30.md)
+
 ## MCP oficial de Supabase
 
 Se registró `supabase-lectura` en el perfil personal de Copilot para el proyecto Mini Inventario, con `read_only=true`. Tras OAuth y recargar la sesión, el catálogo expuso 16 herramientas. La sesión histórica del 26 de noviembre consultó la URL del proyecto, el esquema y el inventario: `transaction_read_only = on`, **1 producto** y **0 bajo el mínimo**. [Registro de configuración, catálogo y consulta](evidencias/mcp-oficial-supabase-lectura-paso-4.md#validación-en-vivo-tras-reiniciar-codex)
